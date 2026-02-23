@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>ElevAI Media</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Background -->
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+    <div id="cursorLight" aria-hidden="true"></div>
+
+    <!-- INTRO OVERLAY (Option A) -->
+    <div id="introOverlay" class="intro" role="dialog" aria-modal="true" aria-label="Intro">
+        <div class="intro__grain" aria-hidden="true"></div>
+        <div class="intro__vignette" aria-hidden="true"></div>
+        <div class="intro__strobe" id="introStrobe" aria-hidden="true"></div>
+
+        <div class="intro__topbar">
+            <div class="brand">
+                <span class="brand__mark" aria-hidden="true">⟡</span>
+                <span class="brand__name">ElevAI Media</span>
+            </div>
+            <div class="intro__hint">Click anywhere to enter</div>
+        </div>
+
+        <div class="intro__stage" id="introStage" aria-hidden="true">
+            <!-- drifting film tiles inserted by JS -->
+            <div class="intro__highlight" id="introHighlight" aria-hidden="true">
+                <!-- IMPORTANT: SINGLE iframe only (created in JS) -->
+                <div class="intro__highlightFrame" id="introHighlightFrame">
+                    <div class="intro__highlightGlow" aria-hidden="true"></div>
+                    <div class="intro__highlightLabel" id="introHighlightLabel">Loading…</div>
+                </div>
+            </div>
+
+            <svg class="intro__wand" id="wandSvg" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                    <linearGradient id="wandGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="rgba(124,92,255,0.95)" />
+                        <stop offset="40%" stop-color="rgba(0,214,255,0.95)" />
+                        <stop offset="70%" stop-color="rgba(255,77,109,0.92)" />
+                        <stop offset="100%" stop-color="rgba(83,255,179,0.90)" />
+                    </linearGradient>
+                </defs>
+                <g id="wandGroup">
+                    <path id="wandPath1" d="" />
+                    <path id="wandPath2" d="" />
+                    <path id="wandPath3" d="" />
+                </g>
+            </svg>
+        </div>
+
+        <button id="introEnterBtn" class="intro__enter" type="button" aria-label="Enter ElevAI Media">
+            Enter the vault
+            <span class="intro__enterSpark" aria-hidden="true">✦</span>
+        </button>
+
+        <div class="intro__footer">
+            <div class="intro__footerPill">Cinematic Filmstrip</div>
+            <div class="intro__footerPill">Wand Swoosh</div>
+            <div class="intro__footerPill">≤ 5s Watchdog</div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <header class="header">
+        <div class="header__left">
+            <div class="brand brand--main">
+                <span class="brand__mark" aria-hidden="true">⟡</span>
+                <span class="brand__name">ElevAI Media</span>
+                <span class="brand__sub">hub</span>
+            </div>
+        </div>
+
+        <nav class="header__groups" id="groupButtons" aria-label="Video groups">
+            <!-- group buttons inserted by JS -->
+        </nav>
+
+        <div class="header__right">
+            <div class="header__controls">
+                <label class="toggle">
+                    <input id="compactToggle" type="checkbox" />
+                    <span class="toggle__pill">Compact</span>
+                </label>
+                    <label class="toggle">
+                        <input id="introAlwaysToggle" type="checkbox" />
+                        <span class="toggle__pill">Intro Always</span>
+                    </label>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        
+        <section class="socialRow" aria-label="Social media">
+            <div class="socialDuoCard" aria-label="Instagram and TikTok">
+                <div class="socialDuoCard__tile" style="--aColor: var(--ig); --bColor: var(--tiktok);">
+                    <a class="duoHalf duoHalf--a" data-platform="instagram" href="https://www.instagram.com/" target="_blank" rel="noreferrer noopener" aria-label="Instagram">
+                        <div class="duoHalf__icon duoHalf__icon--a" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm-5 4.2A3.8 3.8 0 1 1 8.2 12 3.8 3.8 0 0 1 12 8.2Zm0 2A1.8 1.8 0 1 0 13.8 12 1.8 1.8 0 0 0 12 10.2ZM17.6 6.7a.9.9 0 1 1-.9-.9.9.9 0 0 1 .9.9Z"/></svg>
+                        </div>
+                        <div class="duoHalf__label duoHalf__label--a">Instagram</div>
+                    </a>
+                    <a class="duoHalf duoHalf--b" data-platform="tiktok" href="https://www.tiktok.com/" target="_blank" rel="noreferrer noopener" aria-label="TikTok">
+                        <div class="duoHalf__icon duoHalf__icon--b" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M15 3a6.7 6.7 0 0 0 4 2v3.1a10 10 0 0 1-4-1.4V15a6 6 0 1 1-6-6c.4 0 .8 0 1.2.1v3.2a2.9 2.9 0 1 0 1.8 2.7V3h3Z"/></svg>
+                        </div>
+                        <div class="duoHalf__label duoHalf__label--b">TikTok</div>
+                    </a>
+
+                    <svg class="duoStroke" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <polygon class="duoStroke__a" points="0,0 100,0 0,100" />
+                        <polygon class="duoStroke__b" points="100,0 100,100 0,100" />
+                        <line class="duoStroke__diagA" x1="0" y1="100" x2="100" y2="0" />
+                        <line class="duoStroke__diagB" x1="0" y1="100" x2="100" y2="0" />
+                    </svg>
+
+                </div>
+                <div class="socialDuoCard__caption">Instagram + TikTok</div>
+            </div>
+
+            <div class="socialDuoCard" aria-label="YouTube and Facebook">
+                <div class="socialDuoCard__tile" style="--aColor: var(--yt); --bColor: var(--fb);">
+                    <a class="duoHalf duoHalf--a" data-platform="youtube" href="https://www.youtube.com/" target="_blank" rel="noreferrer noopener" aria-label="YouTube">
+                        <div class="duoHalf__icon duoHalf__icon--a" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5A3 3 0 0 0 2.4 7.2 31.4 31.4 0 0 0 2 12a31.4 31.4 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 22 12a31.4 31.4 0 0 0-.4-4.8ZM10 15.3V8.7L16 12l-6 3.3Z"/></svg>
+                        </div>
+                        <div class="duoHalf__label duoHalf__label--a">YouTube</div>
+                    </a>
+                    <a class="duoHalf duoHalf--b" data-platform="facebook" href="https://www.facebook.com/" target="_blank" rel="noreferrer noopener" aria-label="Facebook">
+                        <div class="duoHalf__icon duoHalf__icon--b" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6h1.6V4.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.5v3H10v8h3.5Z"/></svg>
+                        </div>
+                        <div class="duoHalf__label duoHalf__label--b">Facebook</div>
+                    </a>
+
+                    <svg class="duoStroke" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <polygon class="duoStroke__a" points="0,0 100,0 0,100" />
+                        <polygon class="duoStroke__b" points="100,0 100,100 0,100" />
+                        <line class="duoStroke__diagA" x1="0" y1="100" x2="100" y2="0" />
+                        <line class="duoStroke__diagB" x1="0" y1="100" x2="100" y2="0" />
+                    </svg>
+
+                </div>
+                <div class="socialDuoCard__caption">YouTube + Facebook</div>
+            </div>
+
+            <div class="socialDuoCard" aria-label="X and Placeholder">
+                <div class="socialDuoCard__tile" style="--aColor: var(--x); --bColor: var(--tbd);">
+                    <a class="duoHalf duoHalf--a" data-platform="x" href="https://x.com/" target="_blank" rel="noreferrer noopener" aria-label="X">
+                        <div class="duoHalf__icon duoHalf__icon--a" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.6l-5.2-6.6L5.4 22H2l7.3-8.4L1 2h6.7l4.7 6.1L18.9 2Zm-1.2 18h1.7L6.2 3.9H4.4L17.7 20Z"/></svg>
+                        </div>
+                        <div class="duoHalf__label duoHalf__label--a">X</div>
+                    </a>
+                    <a class="duoHalf duoHalf--b" data-platform="tbd" href="#" target="_blank" rel="noreferrer noopener" aria-label="Placeholder social link">
+                        <div class="duoHalf__icon duoHalf__icon--b" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                        </div>
+                        <div class="duoHalf__label duoHalf__label--b">TBD</div>
+                    </a>
+
+                    <svg class="duoStroke" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <polygon class="duoStroke__a" points="0,0 100,0 0,100" />
+                        <polygon class="duoStroke__b" points="100,0 100,100 0,100" />
+                        <line class="duoStroke__diagA" x1="0" y1="100" x2="100" y2="0" />
+                        <line class="duoStroke__diagB" x1="0" y1="100" x2="100" y2="0" />
+                    </svg>
+
+                </div>
+                <div class="socialDuoCard__caption">X + TBD</div>
+            </div>
+        </section>
+
+<section class="hero">
+            <div class="hero__copy">
+                <h1 class="hero__title">Your clips. Your cosmos. One switchboard. 🚀</h1>
+                <p class="hero__text">
+                    Browse groups, search across tags + descriptions, and pop a modal player that
+                    refuses to trap you in a black rectangle of despair.
+                </p>
+
+                <div class="hero__pills">
+                    <span class="pill" id="pillActiveGroup">Active: —</span>
+                    <span class="pill" id="pillVideoCount">Videos: —</span>
+                </div>
+</div>
+
+            <div class="hero__side">
+                <div class="search">
+                    <label class="search__label" for="searchInput">Search</label>
+                    <input id="searchInput" class="search__input" type="search"
+                        placeholder="title, tag, description, URL…" autocomplete="off" />
+                    <div class="search__meta" id="searchMeta">Ready.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <section class="gridSection">
+            <div class="gridHeader">
+                <div class="gridHeader__title">Videos</div>
+                <div class="gridHeader__note" id="gridNote">—</div>
+            </div>
+
+            <div id="videoGrid" class="grid" aria-live="polite">
+                <!-- cards inserted by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL PLAYER -->
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal__backdrop" id="modalBackdrop" aria-hidden="true"></div>
+
+        <div class="modal__panel" role="dialog" aria-modal="true" aria-label="Video player">
+            <div class="modal__top">
+                <div class="modal__title" id="modalTitle">Loading…</div>
+                <button class="iconBtn" id="modalCloseBtn" type="button" aria-label="Close">✕</button>
+            </div>
+
+            <div class="modal__player" id="modalPlayer">
+                <div class="modal__fallback" id="modalFallback">
+                    <div class="modal__fallbackText">
+                        <div class="modal__fallbackBig">Loading…</div>
+                        <div class="modal__fallbackSmall">If embeds fail, you can still open it externally.</div>
+                    </div>
+                    <div class="modal__fallbackActions">
+                        <a class="btn btn--ghost" id="modalOpenExternal" href="#" target="_blank"
+                            rel="noreferrer noopener">Open in new tab</a>
+                        <button class="btn" id="modalCloseBtn2" type="button">Close</button>
+                    </div>
+                </div>
+                <!-- player content injected by JS -->
+            </div>
+
+            <div class="modal__meta" id="modalMeta"></div>
+        </div>
+    </div>
+
+    <!--
+    OPTION B (two-page) instructions (COMMENTS ONLY):
+    - Create intro.html that runs the intro then sets localStorage key elevai_media_intro_seen_v1 = "1"
+    - On intro.html load:
+        if localStorage.getItem('elevai_media_intro_seen_v1') === "1" -> window.location = "./index.html"
+      else run montage then set key and redirect.
+    - In index.html load:
+        if key not set -> window.location = "./intro.html"
+    - Not implemented here because Option A is more reliable on GitHub Pages.
+  -->
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
